@@ -1,38 +1,58 @@
 import 'package:flutter/material.dart';
 
-import 'config/app_config.dart';
-import 'screens/admin/admin_screen.dart';
-import 'screens/home_screen.dart';
-import 'screens/schedule_screen.dart';
-import 'screens/scoreboard_screen.dart';
-import 'screens/standings_screen.dart';
-import 'widgets/admin_pin_dialog.dart';
+import '../core/config/app_config.dart';
+import '../core/constants/app_colors.dart';
+import '../core/theme/app_theme.dart';
+import '../features/admin/admin_screen.dart';
+import '../features/admin/widgets/admin_pin_dialog.dart';
+import '../features/home/home_screen.dart';
+import '../features/schedule/schedule_screen.dart';
+import '../features/scoreboard/scoreboard_screen.dart';
+import '../features/standings/standings_screen.dart';
 
-class IntramsApp extends StatelessWidget {
+class IntramsApp extends StatefulWidget {
   const IntramsApp({super.key});
+
+  @override
+  State<IntramsApp> createState() => _IntramsAppState();
+}
+
+class _IntramsAppState extends State<IntramsApp> {
+  ThemeMode _themeMode = ThemeMode.light;
+
+  void _toggleTheme() {
+    setState(() {
+      _themeMode = _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: AppConfig.appName,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+      themeMode: _themeMode,
+      theme: AppTheme.lightTheme(context),
+      darkTheme: AppTheme.darkTheme(context),
+      home: ModernShell(
+        themeMode: _themeMode,
+        onThemeToggle: _toggleTheme,
       ),
-      home: const MainShell(),
     );
   }
 }
 
-class MainShell extends StatefulWidget {
-  const MainShell({super.key});
+class ModernShell extends StatefulWidget {
+  final ThemeMode themeMode;
+  final VoidCallback onThemeToggle;
+
+  const ModernShell({super.key, required this.themeMode, required this.onThemeToggle});
 
   @override
-  State<MainShell> createState() => _MainShellState();
+  State<ModernShell> createState() => _ModernShellState();
 }
 
-class _MainShellState extends State<MainShell> {
+class _ModernShellState extends State<ModernShell> {
   int _selectedIndex = 0;
 
   static const List<_TabItem> _tabs = [
@@ -66,16 +86,11 @@ class _MainShellState extends State<MainShell> {
     final currentTab = _tabs[_selectedIndex];
 
     final Widget body = switch (_selectedIndex) {
-      0 => HomeScreen(onNavigate: _selectTab),
+      0 => const HomeScreen(),
       1 => const ScheduleScreen(),
       2 => const ScoreboardScreen(),
       3 => const StandingsScreen(),
-      _ => Center(
-          child: Text(
-            '${currentTab.label} screen coming soon',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-        ),
+      _ => _ComingSoon(tab: currentTab.label),
     };
 
     return Scaffold(
@@ -86,6 +101,15 @@ class _MainShellState extends State<MainShell> {
             icon: const Icon(Icons.lock_outline),
             tooltip: 'Admin',
             onPressed: _openAdmin,
+          ),
+          IconButton(
+            icon: Icon(
+              widget.themeMode == ThemeMode.dark
+                  ? Icons.brightness_7_outlined
+                  : Icons.brightness_6_outlined,
+            ),
+            tooltip: widget.themeMode == ThemeMode.dark ? 'Light mode' : 'Dark mode',
+            onPressed: widget.onThemeToggle,
           ),
         ],
       ),
@@ -100,6 +124,38 @@ class _MainShellState extends State<MainShell> {
               selectedIcon: Icon(tab.selectedIcon),
               label: tab.label,
             ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ComingSoon extends StatelessWidget {
+  final String tab;
+
+  const _ComingSoon({required this.tab});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.construction_outlined, size: 64, color: AppColors.textSecondary),
+          const SizedBox(height: 16),
+          Text(
+            '$tab screen',
+            style: AppTextStyles.headlineMedium.copyWith(
+              color: AppColors.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Coming soon',
+            style: AppTextStyles.bodyMedium.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
         ],
       ),
     );

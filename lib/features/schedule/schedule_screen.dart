@@ -1,28 +1,40 @@
-import '../models/match_model.dart';
-import '../models/team.dart';
+import 'package:flutter/material.dart';
 
-class SampleData {
-  static final List<Team> teams = [
-    const Team(id: 'dragons', name: 'Dragons', shortName: 'DRG'),
-    const Team(id: 'sharks', name: 'Sharks', shortName: 'SHK'),
-    const Team(id: 'eagles', name: 'Eagles', shortName: 'EGL'),
-    const Team(id: 'tigers', name: 'Tigers', shortName: 'TGR'),
-  ];
+import '../../core/constants/app_dimensions.dart';
+import '../../data/models/match_model.dart';
+import '../../widgets/match_card.dart';
 
-  static final List<MatchModel> matches = [
-    MatchModel(
-      id: 'm1',
-      teamAId: 'dragons',
-      teamBId: 'sharks',
-      teamAName: 'Dragons',
-      teamBName: 'Sharks',
-      scheduledAt: DateTime(2026, 11, 24, 9, 0),
-      venue: 'Court 1',
-      status: MatchStatus.live,
-      scoreA: 58,
-      scoreB: 52,
-      updatedAt: DateTime(2026, 11, 24, 9, 42),
-    ),
+class ScheduleScreen extends StatelessWidget {
+  const ScheduleScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return RefreshIndicator(
+      onRefresh: () async {},
+      child: ListView(
+        padding: const EdgeInsets.all(AppDimensions.md),
+        children: [
+          SectionHeader(title: 'Live', count: 1),
+          const SizedBox(height: AppDimensions.sm),
+          EmptyState(
+            icon: Icons.sports_score,
+            title: 'No live games right now',
+            subtitle: 'Live matches will appear here when a game is in progress.',
+          ),
+          const SizedBox(height: AppDimensions.lg),
+          SectionHeader(title: 'Upcoming', count: 2),
+          const SizedBox(height: AppDimensions.sm),
+          ..._upcomingMatches.map((m) => MatchCard(match: m)),
+          const SizedBox(height: AppDimensions.lg),
+          SectionHeader(title: 'Finished', count: 3),
+          const SizedBox(height: AppDimensions.sm),
+          ..._finishedMatches.map((m) => MatchCard(match: m)),
+        ],
+      ),
+    );
+  }
+
+  List<MatchModel> get _upcomingMatches => [
     MatchModel(
       id: 'm2',
       teamAId: 'eagles',
@@ -41,6 +53,9 @@ class SampleData {
       scheduledAt: DateTime(2026, 11, 27, 10, 0),
       venue: 'Court 2',
     ),
+  ];
+
+  List<MatchModel> get _finishedMatches => [
     MatchModel(
       id: 'm4',
       teamAId: 'sharks',
@@ -82,3 +97,4 @@ class SampleData {
     ),
   ];
 }
+

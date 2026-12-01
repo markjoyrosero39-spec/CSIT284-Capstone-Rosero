@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../models/match_model.dart';
+import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_dimensions.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../data/models/match_model.dart';
 
 class ScoreUpdateDialog extends StatefulWidget {
   final MatchModel match;
@@ -55,9 +58,10 @@ class _ScoreUpdateDialogState extends State<ScoreUpdateDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return AlertDialog(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppDimensions.cardRadius),
+      ),
       title: const Text('Update Score'),
       content: SizedBox(
         width: 320,
@@ -67,23 +71,51 @@ class _ScoreUpdateDialogState extends State<ScoreUpdateDialog> {
             Row(
               children: [
                 Expanded(
-                  child: Text(
-                    widget.match.teamAName,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleSmall,
+                  child: Column(
+                    children: [
+                      Text(
+                        widget.match.teamAName,
+                        style: AppTextStyles.titleMedium.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        '${widget.match.scoreA}',
+                        style: AppTextStyles.headlineMedium.copyWith(
+                          fontWeight: FontWeight.w900,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 12),
                 Expanded(
-                  child: Text(
-                    widget.match.teamBName,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleSmall,
+                  child: Column(
+                    children: [
+                      Text(
+                        widget.match.teamBName,
+                        style: AppTextStyles.titleMedium.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        '${widget.match.scoreB}',
+                        style: AppTextStyles.headlineMedium.copyWith(
+                          fontWeight: FontWeight.w900,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppDimensions.md),
             Row(
               children: [
                 Expanded(
@@ -93,6 +125,7 @@ class _ScoreUpdateDialogState extends State<ScoreUpdateDialog> {
                     textAlign: TextAlign.center,
                     decoration: const InputDecoration(
                       border: OutlineInputBorder(),
+                      isDense: true,
                     ),
                   ),
                 ),
@@ -100,7 +133,9 @@ class _ScoreUpdateDialogState extends State<ScoreUpdateDialog> {
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: Text(
                     '-',
-                    style: theme.textTheme.headlineSmall,
+                    style: AppTextStyles.headlineMedium.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ),
                 Expanded(
@@ -110,19 +145,23 @@ class _ScoreUpdateDialogState extends State<ScoreUpdateDialog> {
                     textAlign: TextAlign.center,
                     decoration: const InputDecoration(
                       border: OutlineInputBorder(),
+                      isDense: true,
                     ),
                   ),
                 ),
               ],
             ),
             if (_errorText != null) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: AppDimensions.sm),
               Text(
                 _errorText!,
-                style: TextStyle(color: theme.colorScheme.error),
+                style: TextStyle(
+                  color: AppColors.accent,
+                  fontSize: 12,
+                ),
               ),
             ],
-            const SizedBox(height: 16),
+            const SizedBox(height: AppDimensions.md),
             SegmentedButton<MatchStatus>(
               segments: const [
                 ButtonSegment(

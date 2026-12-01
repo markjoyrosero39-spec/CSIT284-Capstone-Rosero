@@ -1,7 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intrams_scoreboard_schedule/models/match_model.dart';
-import 'package:intrams_scoreboard_schedule/services/standings_calculator.dart';
-import 'package:intrams_scoreboard_schedule/utils/sample_data.dart';
+import 'package:intrams_scoreboard_schedule/data/models/match_model.dart';
+import 'package:intrams_scoreboard_schedule/data/models/team.dart';
+import 'package:intrams_scoreboard_schedule/data/repositories/match_repository.dart';
+
+List<Team> teams = [
+  const Team(id: 'dragons', name: 'Dragons', shortName: 'DRG'),
+  const Team(id: 'sharks', name: 'Sharks', shortName: 'SHK'),
+  const Team(id: 'eagles', name: 'Eagles', shortName: 'EGL'),
+  const Team(id: 'tigers', name: 'Tigers', shortName: 'TGR'),
+];
 
 MatchModel finishedMatch({
   required String id,
@@ -25,10 +32,14 @@ MatchModel finishedMatch({
 }
 
 void main() {
-  test('sample data produces the expected standings order', () {
+  test('calculates expected standings order', () {
     final rows = StandingsCalculator.calculate(
-      teams: SampleData.teams,
-      matches: SampleData.matches,
+      teams: teams,
+      matches: [
+        finishedMatch(id: 'm4', teamAId: 'sharks', teamBId: 'tigers', scoreA: 61, scoreB: 55),
+        finishedMatch(id: 'm5', teamAId: 'dragons', teamBId: 'tigers', scoreA: 60, scoreB: 48),
+        finishedMatch(id: 'm6', teamAId: 'eagles', teamBId: 'sharks', scoreA: 50, scoreB: 57),
+      ],
     );
 
     expect(rows.map((r) => r.teamId).toList(),
@@ -43,13 +54,24 @@ void main() {
     expect(sharks.standingPoints, 4);
   });
 
-  test('live and upcoming matches are ignored', () {
-    final liveOnly = SampleData.matches
-        .where((m) => m.status == MatchStatus.live)
-        .toList();
+  test('ignores live and upcoming matches', () {
+    final liveOnly = [
+      MatchModel(
+        id: 'm1',
+        teamAId: 'dragons',
+        teamBId: 'sharks',
+        teamAName: 'Dragons',
+        teamBName: 'Sharks',
+        scheduledAt: DateTime(2026, 11, 24, 9, 0),
+        venue: 'Court 1',
+        status: MatchStatus.live,
+        scoreA: 58,
+        scoreB: 52,
+      ),
+    ];
 
     final rows = StandingsCalculator.calculate(
-      teams: SampleData.teams,
+      teams: teams,
       matches: liveOnly,
     );
 
@@ -59,9 +81,9 @@ void main() {
     }
   });
 
-  test('teams with equal points are ranked by point difference', () {
+  test('ranks equal points by point difference', () {
     final rows = StandingsCalculator.calculate(
-      teams: SampleData.teams,
+      teams: teams,
       matches: [
         finishedMatch(id: 'a', teamAId: 'dragons', teamBId: 'tigers', scoreA: 60, scoreB: 48),
         finishedMatch(id: 'b', teamAId: 'sharks', teamBId: 'eagles', scoreA: 50, scoreB: 40),
