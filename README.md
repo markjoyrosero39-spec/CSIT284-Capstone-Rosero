@@ -90,6 +90,11 @@ The main objectives of this application are:
 <img width="1917" height="1028" alt="image" src="https://github.com/user-attachments/assets/43c077aa-3f45-4eb9-85ae-d0219c9e9a61" />
 <img width="1917" height="1030" alt="image" src="https://github.com/user-attachments/assets/57676f0d-ba4a-4e33-bebc-8cbb2be16c37" />
 <img width="1892" height="1051" alt="image" src="https://github.com/user-attachments/assets/a0be41c6-c09c-46a2-9984-f1ce62351be2" />
+<img width="622" height="1010" alt="image" src="https://github.com/user-attachments/assets/9abb78cb-7745-4590-b7ed-fc691df2d586" />
+<img width="617" height="1012" alt="image" src="https://github.com/user-attachments/assets/0c4c2424-fb3b-48f8-a887-492a04b99104" />
+<img width="618" height="1015" alt="image" src="https://github.com/user-attachments/assets/c157ca18-68c7-4055-b81b-4a8464d7167f" />
+<img width="637" height="1018" alt="image" src="https://github.com/user-attachments/assets/39d37edd-3089-478b-a380-3980d2dea1e4" />
+
 
 Recommended screenshots:
 
